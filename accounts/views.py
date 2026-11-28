@@ -36,5 +36,5 @@ def lecturer_dashboard(request):
         request.user.groups.filter(name="Lecturer").exists()
         or request.user.is_superuser
     ):
-        raise PermissionDenied
-    return render(request, "accounts/lecturer_dashboard.html", {"user": request.user})
+        raise PermissionDenied("You do not have permission to view this page.")
+    return render(request, "accounts/lecturer_dashboard.html")
